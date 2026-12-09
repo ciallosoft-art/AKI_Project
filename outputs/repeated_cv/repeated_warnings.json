@@ -1,0 +1,9 @@
+{
+  "fit_warnings_by_model": {},
+  "n_convergence_warnings": 0,
+  "zero_division_fold_counts": {
+    "Dummy|precision": 50,
+    "ExtraTrees|precision": 2,
+    "KNN|precision": 1
+  }
+}

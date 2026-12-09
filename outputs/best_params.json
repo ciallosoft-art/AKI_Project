@@ -1,0 +1,544 @@
+{
+  "Dummy": {
+    "param_name_convention": "Pipeline parameter names; apply with pipeline.set_params(**params)",
+    "outer_folds": {
+      "1": {
+        "params": {},
+        "inner_cv_mean_auroc": null
+      },
+      "2": {
+        "params": {},
+        "inner_cv_mean_auroc": null
+      },
+      "3": {
+        "params": {},
+        "inner_cv_mean_auroc": null
+      },
+      "4": {
+        "params": {},
+        "inner_cv_mean_auroc": null
+      },
+      "5": {
+        "params": {},
+        "inner_cv_mean_auroc": null
+      }
+    },
+    "full_refit": {
+      "params": {},
+      "inner_cv_mean_auroc": null
+    }
+  },
+  "LR": {
+    "param_name_convention": "Pipeline parameter names; apply with pipeline.set_params(**params)",
+    "outer_folds": {
+      "1": {
+        "params": {
+          "model__C": 1,
+          "model__class_weight": "balanced"
+        },
+        "inner_cv_mean_auroc": 0.7961543544337255
+      },
+      "2": {
+        "params": {
+          "model__C": 1,
+          "model__class_weight": "balanced"
+        },
+        "inner_cv_mean_auroc": 0.8219588510985366
+      },
+      "3": {
+        "params": {
+          "model__C": 1,
+          "model__class_weight": "balanced"
+        },
+        "inner_cv_mean_auroc": 0.8462142236425308
+      },
+      "4": {
+        "params": {
+          "model__C": 0.1,
+          "model__class_weight": null
+        },
+        "inner_cv_mean_auroc": 0.790759117539876
+      },
+      "5": {
+        "params": {
+          "model__C": 1,
+          "model__class_weight": "balanced"
+        },
+        "inner_cv_mean_auroc": 0.7976060325736553
+      }
+    },
+    "full_refit": {
+      "params": {
+        "model__C": 1,
+        "model__class_weight": null
+      },
+      "inner_cv_mean_auroc": 0.8182965395609073
+    }
+  },
+  "ElasticNet_LR": {
+    "param_name_convention": "Pipeline parameter names; apply with pipeline.set_params(**params)",
+    "outer_folds": {
+      "1": {
+        "params": {
+          "model__C": 0.1,
+          "model__class_weight": null,
+          "model__l1_ratio": 0.8
+        },
+        "inner_cv_mean_auroc": 0.8251148327466552
+      },
+      "2": {
+        "params": {
+          "model__C": 1,
+          "model__class_weight": "balanced",
+          "model__l1_ratio": 0.8
+        },
+        "inner_cv_mean_auroc": 0.834257401556199
+      },
+      "3": {
+        "params": {
+          "model__C": 0.1,
+          "model__class_weight": "balanced",
+          "model__l1_ratio": 0.5
+        },
+        "inner_cv_mean_auroc": 0.8774423233257646
+      },
+      "4": {
+        "params": {
+          "model__C": 0.1,
+          "model__class_weight": "balanced",
+          "model__l1_ratio": 0.5
+        },
+        "inner_cv_mean_auroc": 0.8184200936282342
+      },
+      "5": {
+        "params": {
+          "model__C": 0.1,
+          "model__class_weight": "balanced",
+          "model__l1_ratio": 0.5
+        },
+        "inner_cv_mean_auroc": 0.832723628514563
+      }
+    },
+    "full_refit": {
+      "params": {
+        "model__C": 0.1,
+        "model__class_weight": null,
+        "model__l1_ratio": 0.8
+      },
+      "inner_cv_mean_auroc": 0.8417867785683878
+    }
+  },
+  "SVM": {
+    "param_name_convention": "Pipeline parameter names; apply with pipeline.set_params(**params)",
+    "outer_folds": {
+      "1": {
+        "params": {
+          "model__C": 10,
+          "model__class_weight": null,
+          "model__gamma": 0.01
+        },
+        "inner_cv_mean_auroc": 0.8199051436794269
+      },
+      "2": {
+        "params": {
+          "model__C": 10,
+          "model__class_weight": "balanced",
+          "model__gamma": 0.01
+        },
+        "inner_cv_mean_auroc": 0.8029495430050471
+      },
+      "3": {
+        "params": {
+          "model__C": 10,
+          "model__class_weight": "balanced",
+          "model__gamma": 0.01
+        },
+        "inner_cv_mean_auroc": 0.8500967117988395
+      },
+      "4": {
+        "params": {
+          "model__C": 10,
+          "model__class_weight": "balanced",
+          "model__gamma": 0.01
+        },
+        "inner_cv_mean_auroc": 0.7925111428811706
+      },
+      "5": {
+        "params": {
+          "model__C": 10,
+          "model__class_weight": null,
+          "model__gamma": 0.01
+        },
+        "inner_cv_mean_auroc": 0.8039343481064112
+      }
+    },
+    "full_refit": {
+      "params": {
+        "model__C": 10,
+        "model__class_weight": "balanced",
+        "model__gamma": 0.01
+      },
+      "inner_cv_mean_auroc": 0.829045794563036
+    }
+  },
+  "RF": {
+    "param_name_convention": "Pipeline parameter names; apply with pipeline.set_params(**params)",
+    "outer_folds": {
+      "1": {
+        "params": {
+          "model__n_estimators": 200,
+          "model__min_samples_leaf": 5,
+          "model__max_features": 0.5,
+          "model__max_depth": 5,
+          "model__class_weight": "balanced"
+        },
+        "inner_cv_mean_auroc": 0.8398702233114815
+      },
+      "2": {
+        "params": {
+          "model__n_estimators": 200,
+          "model__min_samples_leaf": 5,
+          "model__max_features": 0.5,
+          "model__max_depth": 5,
+          "model__class_weight": "balanced"
+        },
+        "inner_cv_mean_auroc": 0.8417513979493628
+      },
+      "3": {
+        "params": {
+          "model__n_estimators": 400,
+          "model__min_samples_leaf": 10,
+          "model__max_features": 0.5,
+          "model__max_depth": 3,
+          "model__class_weight": "balanced"
+        },
+        "inner_cv_mean_auroc": 0.895789532699801
+      },
+      "4": {
+        "params": {
+          "model__n_estimators": 400,
+          "model__min_samples_leaf": 10,
+          "model__max_features": 0.5,
+          "model__max_depth": 3,
+          "model__class_weight": "balanced"
+        },
+        "inner_cv_mean_auroc": 0.8447074818490176
+      },
+      "5": {
+        "params": {
+          "model__n_estimators": 400,
+          "model__min_samples_leaf": 10,
+          "model__max_features": 0.5,
+          "model__max_depth": 3,
+          "model__class_weight": "balanced"
+        },
+        "inner_cv_mean_auroc": 0.8601743615619656
+      }
+    },
+    "full_refit": {
+      "params": {
+        "model__n_estimators": 400,
+        "model__min_samples_leaf": 10,
+        "model__max_features": 0.5,
+        "model__max_depth": 3,
+        "model__class_weight": "balanced"
+      },
+      "inner_cv_mean_auroc": 0.8546417928601837
+    }
+  },
+  "GBDT": {
+    "param_name_convention": "Pipeline parameter names; apply with pipeline.set_params(**params)",
+    "outer_folds": {
+      "1": {
+        "params": {
+          "model__n_estimators": 50,
+          "model__min_samples_leaf": 5,
+          "model__max_depth": 1,
+          "model__learning_rate": 0.03
+        },
+        "inner_cv_mean_auroc": 0.8323486950915258
+      },
+      "2": {
+        "params": {
+          "model__n_estimators": 200,
+          "model__min_samples_leaf": 10,
+          "model__max_depth": 1,
+          "model__learning_rate": 0.03
+        },
+        "inner_cv_mean_auroc": 0.8536101066165821
+      },
+      "3": {
+        "params": {
+          "model__n_estimators": 100,
+          "model__min_samples_leaf": 5,
+          "model__max_depth": 1,
+          "model__learning_rate": 0.1
+        },
+        "inner_cv_mean_auroc": 0.8910415440248928
+      },
+      "4": {
+        "params": {
+          "model__n_estimators": 50,
+          "model__min_samples_leaf": 10,
+          "model__max_depth": 1,
+          "model__learning_rate": 0.1
+        },
+        "inner_cv_mean_auroc": 0.842860847139293
+      },
+      "5": {
+        "params": {
+          "model__n_estimators": 100,
+          "model__min_samples_leaf": 10,
+          "model__max_depth": 1,
+          "model__learning_rate": 0.03
+        },
+        "inner_cv_mean_auroc": 0.8603565721974603
+      }
+    },
+    "full_refit": {
+      "params": {
+        "model__n_estimators": 100,
+        "model__min_samples_leaf": 5,
+        "model__max_depth": 1,
+        "model__learning_rate": 0.1
+      },
+      "inner_cv_mean_auroc": 0.8616280484096576
+    }
+  },
+  "XGBoost": {
+    "param_name_convention": "Pipeline parameter names; apply with pipeline.set_params(**params)",
+    "outer_folds": {
+      "1": {
+        "params": {
+          "model__subsample": 0.8,
+          "model__reg_lambda": 5,
+          "model__n_estimators": 100,
+          "model__min_child_weight": 5,
+          "model__max_depth": 2,
+          "model__learning_rate": 0.03,
+          "model__colsample_bytree": 0.8
+        },
+        "inner_cv_mean_auroc": 0.8308851699230977
+      },
+      "2": {
+        "params": {
+          "model__subsample": 0.8,
+          "model__reg_lambda": 5,
+          "model__n_estimators": 100,
+          "model__min_child_weight": 5,
+          "model__max_depth": 2,
+          "model__learning_rate": 0.1,
+          "model__colsample_bytree": 0.8
+        },
+        "inner_cv_mean_auroc": 0.8662063345227082
+      },
+      "3": {
+        "params": {
+          "model__subsample": 0.8,
+          "model__reg_lambda": 5,
+          "model__n_estimators": 100,
+          "model__min_child_weight": 1,
+          "model__max_depth": 3,
+          "model__learning_rate": 0.1,
+          "model__colsample_bytree": 0.8
+        },
+        "inner_cv_mean_auroc": 0.8963782132144759
+      },
+      "4": {
+        "params": {
+          "model__subsample": 0.8,
+          "model__reg_lambda": 5,
+          "model__n_estimators": 100,
+          "model__min_child_weight": 5,
+          "model__max_depth": 2,
+          "model__learning_rate": 0.03,
+          "model__colsample_bytree": 0.8
+        },
+        "inner_cv_mean_auroc": 0.8473355198609593
+      },
+      "5": {
+        "params": {
+          "model__subsample": 1.0,
+          "model__reg_lambda": 1,
+          "model__n_estimators": 100,
+          "model__min_child_weight": 5,
+          "model__max_depth": 2,
+          "model__learning_rate": 0.03,
+          "model__colsample_bytree": 1.0
+        },
+        "inner_cv_mean_auroc": 0.8654514618899448
+      }
+    },
+    "full_refit": {
+      "params": {
+        "model__subsample": 1.0,
+        "model__reg_lambda": 1,
+        "model__n_estimators": 200,
+        "model__min_child_weight": 1,
+        "model__max_depth": 2,
+        "model__learning_rate": 0.03,
+        "model__colsample_bytree": 0.8
+      },
+      "inner_cv_mean_auroc": 0.8613923858176733
+    }
+  },
+  "LDA": {
+    "param_name_convention": "Pipeline parameter names; apply with pipeline.set_params(**params)",
+    "outer_folds": {
+      "1": {
+        "params": {
+          "model__shrinkage": "auto"
+        },
+        "inner_cv_mean_auroc": 0.8244811001517754
+      },
+      "2": {
+        "params": {
+          "model__shrinkage": "auto"
+        },
+        "inner_cv_mean_auroc": 0.8300942556261705
+      },
+      "3": {
+        "params": {
+          "model__shrinkage": "auto"
+        },
+        "inner_cv_mean_auroc": 0.8713452751380597
+      },
+      "4": {
+        "params": {
+          "model__shrinkage": "auto"
+        },
+        "inner_cv_mean_auroc": 0.8094637400835366
+      },
+      "5": {
+        "params": {
+          "model__shrinkage": "auto"
+        },
+        "inner_cv_mean_auroc": 0.8393322681019258
+      }
+    },
+    "full_refit": {
+      "params": {
+        "model__shrinkage": "auto"
+      },
+      "inner_cv_mean_auroc": 0.8303305357903059
+    }
+  },
+  "KNN": {
+    "param_name_convention": "Pipeline parameter names; apply with pipeline.set_params(**params)",
+    "outer_folds": {
+      "1": {
+        "params": {
+          "model__n_neighbors": 21,
+          "model__p": 1,
+          "model__weights": "uniform"
+        },
+        "inner_cv_mean_auroc": 0.7840001374922744
+      },
+      "2": {
+        "params": {
+          "model__n_neighbors": 31,
+          "model__p": 1,
+          "model__weights": "distance"
+        },
+        "inner_cv_mean_auroc": 0.7511096160494866
+      },
+      "3": {
+        "params": {
+          "model__n_neighbors": 31,
+          "model__p": 1,
+          "model__weights": "distance"
+        },
+        "inner_cv_mean_auroc": 0.8073472934712528
+      },
+      "4": {
+        "params": {
+          "model__n_neighbors": 21,
+          "model__p": 1,
+          "model__weights": "distance"
+        },
+        "inner_cv_mean_auroc": 0.7847041179603623
+      },
+      "5": {
+        "params": {
+          "model__n_neighbors": 31,
+          "model__p": 1,
+          "model__weights": "distance"
+        },
+        "inner_cv_mean_auroc": 0.7950831160821911
+      }
+    },
+    "full_refit": {
+      "params": {
+        "model__n_neighbors": 21,
+        "model__p": 1,
+        "model__weights": "distance"
+      },
+      "inner_cv_mean_auroc": 0.8153925682661315
+    }
+  },
+  "ExtraTrees": {
+    "param_name_convention": "Pipeline parameter names; apply with pipeline.set_params(**params)",
+    "outer_folds": {
+      "1": {
+        "params": {
+          "model__n_estimators": 400,
+          "model__min_samples_leaf": 5,
+          "model__max_features": "sqrt",
+          "model__max_depth": 3,
+          "model__class_weight": "balanced"
+        },
+        "inner_cv_mean_auroc": 0.834896139937768
+      },
+      "2": {
+        "params": {
+          "model__n_estimators": 400,
+          "model__min_samples_leaf": 5,
+          "model__max_features": 0.5,
+          "model__max_depth": 3,
+          "model__class_weight": "balanced"
+        },
+        "inner_cv_mean_auroc": 0.8412087706722304
+      },
+      "3": {
+        "params": {
+          "model__n_estimators": 400,
+          "model__min_samples_leaf": 5,
+          "model__max_features": 0.5,
+          "model__max_depth": 3,
+          "model__class_weight": "balanced"
+        },
+        "inner_cv_mean_auroc": 0.8836444930339473
+      },
+      "4": {
+        "params": {
+          "model__n_estimators": 400,
+          "model__min_samples_leaf": 5,
+          "model__max_features": "sqrt",
+          "model__max_depth": 3,
+          "model__class_weight": "balanced"
+        },
+        "inner_cv_mean_auroc": 0.8215807473439295
+      },
+      "5": {
+        "params": {
+          "model__n_estimators": 400,
+          "model__min_samples_leaf": 5,
+          "model__max_features": "sqrt",
+          "model__max_depth": 3,
+          "model__class_weight": "balanced"
+        },
+        "inner_cv_mean_auroc": 0.8561236789728927
+      }
+    },
+    "full_refit": {
+      "params": {
+        "model__n_estimators": 200,
+        "model__min_samples_leaf": 2,
+        "model__max_features": "sqrt",
+        "model__max_depth": 5,
+        "model__class_weight": null
+      },
+      "inner_cv_mean_auroc": 0.8552271483305965
+    }
+  }
+}

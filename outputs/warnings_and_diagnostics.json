@@ -1,0 +1,467 @@
+{
+  "fit_warnings_by_model_and_stage": {},
+  "n_convergence_warnings": 0,
+  "metric_zero_division_events": [
+    {
+      "model": "Dummy",
+      "outer_fold": 1,
+      "zero_division": "precision"
+    },
+    {
+      "model": "Dummy",
+      "outer_fold": 2,
+      "zero_division": "precision"
+    },
+    {
+      "model": "Dummy",
+      "outer_fold": 3,
+      "zero_division": "precision"
+    },
+    {
+      "model": "Dummy",
+      "outer_fold": 4,
+      "zero_division": "precision"
+    },
+    {
+      "model": "Dummy",
+      "outer_fold": 5,
+      "zero_division": "precision"
+    }
+  ],
+  "zero_division_rule": "metric set to 0.0 when its denominator is 0 (recorded here)",
+  "fitted_model_diagnostics": {
+    "RF|1": {
+      "classes_": [
+        0,
+        1
+      ]
+    },
+    "RF|2": {
+      "classes_": [
+        0,
+        1
+      ]
+    },
+    "RF|3": {
+      "classes_": [
+        0,
+        1
+      ]
+    },
+    "RF|4": {
+      "classes_": [
+        0,
+        1
+      ]
+    },
+    "RF|5": {
+      "classes_": [
+        0,
+        1
+      ]
+    },
+    "ExtraTrees|1": {
+      "classes_": [
+        0,
+        1
+      ]
+    },
+    "ExtraTrees|2": {
+      "classes_": [
+        0,
+        1
+      ]
+    },
+    "ExtraTrees|3": {
+      "classes_": [
+        0,
+        1
+      ]
+    },
+    "ExtraTrees|4": {
+      "classes_": [
+        0,
+        1
+      ]
+    },
+    "ExtraTrees|5": {
+      "classes_": [
+        0,
+        1
+      ]
+    },
+    "XGBoost|1": {
+      "classes_": [
+        0,
+        1
+      ]
+    },
+    "XGBoost|2": {
+      "classes_": [
+        0,
+        1
+      ]
+    },
+    "XGBoost|3": {
+      "classes_": [
+        0,
+        1
+      ]
+    },
+    "XGBoost|4": {
+      "classes_": [
+        0,
+        1
+      ]
+    },
+    "XGBoost|5": {
+      "classes_": [
+        0,
+        1
+      ]
+    },
+    "GBDT|1": {
+      "classes_": [
+        0,
+        1
+      ],
+      "proba_vs_decision_spearman": 1.0
+    },
+    "GBDT|2": {
+      "classes_": [
+        0,
+        1
+      ],
+      "proba_vs_decision_spearman": 1.0
+    },
+    "GBDT|3": {
+      "classes_": [
+        0,
+        1
+      ],
+      "proba_vs_decision_spearman": 0.9999999999999999
+    },
+    "GBDT|4": {
+      "classes_": [
+        0,
+        1
+      ],
+      "proba_vs_decision_spearman": 1.0
+    },
+    "GBDT|5": {
+      "classes_": [
+        0,
+        1
+      ],
+      "proba_vs_decision_spearman": 1.0
+    },
+    "SVM|1": {
+      "classes_": [
+        0,
+        1
+      ],
+      "n_iter": 454,
+      "max_iter": -1,
+      "proba_vs_decision_spearman": 0.9999999999999999
+    },
+    "SVM|2": {
+      "classes_": [
+        0,
+        1
+      ],
+      "n_iter": 633,
+      "max_iter": -1,
+      "proba_vs_decision_spearman": 0.9999999999999999
+    },
+    "SVM|3": {
+      "classes_": [
+        0,
+        1
+      ],
+      "n_iter": 621,
+      "max_iter": -1,
+      "proba_vs_decision_spearman": 0.9999999999999999
+    },
+    "SVM|4": {
+      "classes_": [
+        0,
+        1
+      ],
+      "n_iter": 663,
+      "max_iter": -1,
+      "proba_vs_decision_spearman": 0.9999999999999999
+    },
+    "SVM|5": {
+      "classes_": [
+        0,
+        1
+      ],
+      "n_iter": 640,
+      "max_iter": -1,
+      "proba_vs_decision_spearman": 0.9999999999999999
+    },
+    "KNN|1": {
+      "classes_": [
+        0,
+        1
+      ]
+    },
+    "KNN|2": {
+      "classes_": [
+        0,
+        1
+      ]
+    },
+    "KNN|3": {
+      "classes_": [
+        0,
+        1
+      ]
+    },
+    "KNN|4": {
+      "classes_": [
+        0,
+        1
+      ]
+    },
+    "KNN|5": {
+      "classes_": [
+        0,
+        1
+      ]
+    },
+    "ElasticNet_LR|1": {
+      "classes_": [
+        0,
+        1
+      ],
+      "n_iter": 169,
+      "max_iter": 20000,
+      "reached_max_iter": false,
+      "proba_vs_decision_spearman": 0.9999999999999999
+    },
+    "ElasticNet_LR|2": {
+      "classes_": [
+        0,
+        1
+      ],
+      "n_iter": 690,
+      "max_iter": 20000,
+      "reached_max_iter": false,
+      "proba_vs_decision_spearman": 0.9999999999999999
+    },
+    "ElasticNet_LR|3": {
+      "classes_": [
+        0,
+        1
+      ],
+      "n_iter": 130,
+      "max_iter": 20000,
+      "reached_max_iter": false,
+      "proba_vs_decision_spearman": 0.9999999999999999
+    },
+    "ElasticNet_LR|4": {
+      "classes_": [
+        0,
+        1
+      ],
+      "n_iter": 141,
+      "max_iter": 20000,
+      "reached_max_iter": false,
+      "proba_vs_decision_spearman": 0.9999999999999999
+    },
+    "ElasticNet_LR|5": {
+      "classes_": [
+        0,
+        1
+      ],
+      "n_iter": 95,
+      "max_iter": 20000,
+      "reached_max_iter": false,
+      "proba_vs_decision_spearman": 0.9999999999999999
+    },
+    "LR|1": {
+      "classes_": [
+        0,
+        1
+      ],
+      "n_iter": 29,
+      "max_iter": 5000,
+      "reached_max_iter": false,
+      "proba_vs_decision_spearman": 0.9999999999999999
+    },
+    "LR|2": {
+      "classes_": [
+        0,
+        1
+      ],
+      "n_iter": 32,
+      "max_iter": 5000,
+      "reached_max_iter": false,
+      "proba_vs_decision_spearman": 0.9999999999999999
+    },
+    "LR|3": {
+      "classes_": [
+        0,
+        1
+      ],
+      "n_iter": 32,
+      "max_iter": 5000,
+      "reached_max_iter": false,
+      "proba_vs_decision_spearman": 0.9999999999999999
+    },
+    "LR|4": {
+      "classes_": [
+        0,
+        1
+      ],
+      "n_iter": 16,
+      "max_iter": 5000,
+      "reached_max_iter": false,
+      "proba_vs_decision_spearman": 0.9999999999999999
+    },
+    "LR|5": {
+      "classes_": [
+        0,
+        1
+      ],
+      "n_iter": 34,
+      "max_iter": 5000,
+      "reached_max_iter": false,
+      "proba_vs_decision_spearman": 0.9999999999999999
+    },
+    "LDA|1": {
+      "classes_": [
+        0,
+        1
+      ],
+      "proba_vs_decision_spearman": 0.9999999999999999
+    },
+    "LDA|2": {
+      "classes_": [
+        0,
+        1
+      ],
+      "proba_vs_decision_spearman": 0.9999999999999999
+    },
+    "LDA|3": {
+      "classes_": [
+        0,
+        1
+      ],
+      "proba_vs_decision_spearman": 0.9999999999999999
+    },
+    "LDA|4": {
+      "classes_": [
+        0,
+        1
+      ],
+      "proba_vs_decision_spearman": 0.9999999999999999
+    },
+    "LDA|5": {
+      "classes_": [
+        0,
+        1
+      ],
+      "proba_vs_decision_spearman": 0.9999999999999999
+    },
+    "Dummy|1": {
+      "classes_": [
+        0,
+        1
+      ]
+    },
+    "Dummy|2": {
+      "classes_": [
+        0,
+        1
+      ]
+    },
+    "Dummy|3": {
+      "classes_": [
+        0,
+        1
+      ]
+    },
+    "Dummy|4": {
+      "classes_": [
+        0,
+        1
+      ]
+    },
+    "Dummy|5": {
+      "classes_": [
+        0,
+        1
+      ]
+    },
+    "RF|full": {
+      "classes_": [
+        0,
+        1
+      ]
+    },
+    "ExtraTrees|full": {
+      "classes_": [
+        0,
+        1
+      ]
+    },
+    "XGBoost|full": {
+      "classes_": [
+        0,
+        1
+      ]
+    },
+    "GBDT|full": {
+      "classes_": [
+        0,
+        1
+      ]
+    },
+    "SVM|full": {
+      "classes_": [
+        0,
+        1
+      ],
+      "n_iter": 882,
+      "max_iter": -1
+    },
+    "KNN|full": {
+      "classes_": [
+        0,
+        1
+      ]
+    },
+    "ElasticNet_LR|full": {
+      "classes_": [
+        0,
+        1
+      ],
+      "n_iter": 168,
+      "max_iter": 20000,
+      "reached_max_iter": false
+    },
+    "LR|full": {
+      "classes_": [
+        0,
+        1
+      ],
+      "n_iter": 35,
+      "max_iter": 5000,
+      "reached_max_iter": false
+    },
+    "LDA|full": {
+      "classes_": [
+        0,
+        1
+      ]
+    },
+    "Dummy|full": {
+      "classes_": [
+        0,
+        1
+      ]
+    }
+  }
+}

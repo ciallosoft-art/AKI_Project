@@ -1,0 +1,7 @@
+# Local task description: kept out of the repository
+TASK.md
+
+# Python / test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/

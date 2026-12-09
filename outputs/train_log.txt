@@ -1,0 +1,15 @@
+16:40:37 | Mode: full | seed=42 | output=outputs
+16:40:37 | Data: X (256, 46), positives 82/256, sha256 951ef6242f20eb1f
+16:40:37 | Outer fold sizes (val): [52, 51, 51, 51, 51]
+16:40:37 | Running 50 outer (model, fold) jobs with n_jobs=-1 ...
+16:41:01 | Nested CV done in 24.4 s
+16:41:01 | Ranking (outer 5-fold mean AUROC): ['GBDT', 'XGBoost', 'RF', 'ElasticNet_LR', 'SVM', 'LR']
+16:41:01 | Candidate best model: GBDT
+16:41:01 | All non-baseline models by the same rule (descriptive): ['GBDT', 'XGBoost', 'RF', 'LDA', 'ElasticNet_LR', 'ExtraTrees', 'SVM', 'LR', 'KNN']
+16:41:02 | Full-data refit (3-fold inner tuning on all 256 samples; NOT a performance estimate) ...
+16:41:15 | Full refit done in 13.3 s
+16:41:17 | Reload checks (61 files): all identical
+16:41:19 | Figures written to outputs\figures
+16:41:19 | Repeated nested CV: 10 repeats (seeds [42, 1042, 2042, 3042, 4042, 5042, 6042, 7042, 8042, 9042]); repeat 0 = primary run; 450 new jobs ...
+16:44:01 | Repeated nested CV done in 161.2 s; formal models by repeat-mean AUROC: ['RF', 'GBDT', 'XGBoost', 'ElasticNet_LR', 'SVM', 'LR']; all non-baseline (descriptive): ['RF', 'GBDT', 'XGBoost', 'LDA', 'ExtraTrees', 'ElasticNet_LR', 'SVM', 'LR', 'KNN']
+16:44:01 | Done in 204.5 s. Candidate best model: GBDT

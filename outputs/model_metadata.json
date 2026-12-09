@@ -1,0 +1,1891 @@
+{
+  "task": "AKI binary classification (anonymous features X_1..X_46); internal validation only",
+  "features_in_order": [
+    "X_1",
+    "X_2",
+    "X_3",
+    "X_4",
+    "X_5",
+    "X_6",
+    "X_7",
+    "X_8",
+    "X_9",
+    "X_10",
+    "X_11",
+    "X_12",
+    "X_13",
+    "X_14",
+    "X_15",
+    "X_16",
+    "X_17",
+    "X_18",
+    "X_19",
+    "X_20",
+    "X_21",
+    "X_22",
+    "X_23",
+    "X_24",
+    "X_25",
+    "X_26",
+    "X_27",
+    "X_28",
+    "X_29",
+    "X_30",
+    "X_31",
+    "X_32",
+    "X_33",
+    "X_34",
+    "X_35",
+    "X_36",
+    "X_37",
+    "X_38",
+    "X_39",
+    "X_40",
+    "X_41",
+    "X_42",
+    "X_43",
+    "X_44",
+    "X_45",
+    "X_46"
+  ],
+  "binary_features": [
+    "X_1",
+    "X_2",
+    "X_3",
+    "X_4",
+    "X_5",
+    "X_6",
+    "X_7",
+    "X_8",
+    "X_9",
+    "X_10",
+    "X_11",
+    "X_12",
+    "X_13",
+    "X_14",
+    "X_15",
+    "X_16",
+    "X_17",
+    "X_18",
+    "X_19",
+    "X_20",
+    "X_21",
+    "X_22",
+    "X_23",
+    "X_24",
+    "X_25",
+    "X_26"
+  ],
+  "numeric_features": [
+    "X_27",
+    "X_28",
+    "X_29",
+    "X_30",
+    "X_31",
+    "X_32",
+    "X_33",
+    "X_34",
+    "X_35",
+    "X_36",
+    "X_37",
+    "X_38",
+    "X_39",
+    "X_40",
+    "X_41",
+    "X_42",
+    "X_43",
+    "X_44",
+    "X_45",
+    "X_46"
+  ],
+  "target": "y",
+  "positive_class": 1,
+  "class_order_in_predict_proba": "use list(model.classes_).index(1) for the positive column",
+  "threshold": 0.5,
+  "decision_rule": "y_pred = 1 if P(y=1|x) >= 0.5 else 0",
+  "candidate_best_model": "GBDT",
+  "candidate_best_model_note": "Ranked first by outer 5-fold mean AUROC (tie-break AP, then Brier) among the 6 pre-specified formal models under internal nested CV; selected on the same outer results, so its score is not an independent test estimate. Supplementary models (LDA, KNN, ExtraTrees) were added post hoc and are never eligible.",
+  "model_roles": {
+    "Dummy": "baseline",
+    "LR": "formal",
+    "ElasticNet_LR": "formal",
+    "SVM": "formal",
+    "RF": "formal",
+    "GBDT": "formal",
+    "XGBoost": "formal",
+    "LDA": "supplementary",
+    "KNN": "supplementary",
+    "ExtraTrees": "supplementary"
+  },
+  "best_model_path": "outputs/models/best_model.joblib",
+  "best_model_is_copy_of": "outputs/models/GBDT.joblib",
+  "pipeline_step_names": {
+    "preprocess": "ColumnTransformer (binary: mode imputer, kept 0/1; numeric: median imputer [+ StandardScaler for LR/ElasticNet_LR/SVM/LDA/KNN])",
+    "model": "classifier"
+  },
+  "transformed_feature_order": [
+    "X_1",
+    "X_2",
+    "X_3",
+    "X_4",
+    "X_5",
+    "X_6",
+    "X_7",
+    "X_8",
+    "X_9",
+    "X_10",
+    "X_11",
+    "X_12",
+    "X_13",
+    "X_14",
+    "X_15",
+    "X_16",
+    "X_17",
+    "X_18",
+    "X_19",
+    "X_20",
+    "X_21",
+    "X_22",
+    "X_23",
+    "X_24",
+    "X_25",
+    "X_26",
+    "X_27",
+    "X_28",
+    "X_29",
+    "X_30",
+    "X_31",
+    "X_32",
+    "X_33",
+    "X_34",
+    "X_35",
+    "X_36",
+    "X_37",
+    "X_38",
+    "X_39",
+    "X_40",
+    "X_41",
+    "X_42",
+    "X_43",
+    "X_44",
+    "X_45",
+    "X_46"
+  ],
+  "preprocessing_note": "All preprocessing is inside the saved Pipeline: pass raw X_1..X_46 columns as a pandas DataFrame and do NOT standardise again. Imputers are defensive only (the data contain no missing values); they were fitted on training data only.",
+  "full_model_note": "Full-data models were tuned and fitted on all 256 samples for hand-over; their outputs on these samples are in-sample, NOT out-of-fold predictions. For out-of-sample analysis use models/folds/<model>_fold_<k>.joblib on rows with splits.csv outer_fold == k.",
+  "fold_model_note": "models/folds/<model>_fold_<k>.joblib was fitted on rows with outer_fold != k only.",
+  "models": {
+    "Dummy": {
+      "role": "baseline",
+      "pipeline_steps": [
+        "preprocess",
+        "model"
+      ],
+      "preprocess_class": "sklearn.compose._column_transformer.ColumnTransformer",
+      "preprocess_transformers": {
+        "binary": {
+          "columns": [
+            "X_1",
+            "X_2",
+            "X_3",
+            "X_4",
+            "X_5",
+            "X_6",
+            "X_7",
+            "X_8",
+            "X_9",
+            "X_10",
+            "X_11",
+            "X_12",
+            "X_13",
+            "X_14",
+            "X_15",
+            "X_16",
+            "X_17",
+            "X_18",
+            "X_19",
+            "X_20",
+            "X_21",
+            "X_22",
+            "X_23",
+            "X_24",
+            "X_25",
+            "X_26"
+          ],
+          "steps": [
+            "SimpleImputer(most_frequent)"
+          ]
+        },
+        "numeric": {
+          "columns": [
+            "X_27",
+            "X_28",
+            "X_29",
+            "X_30",
+            "X_31",
+            "X_32",
+            "X_33",
+            "X_34",
+            "X_35",
+            "X_36",
+            "X_37",
+            "X_38",
+            "X_39",
+            "X_40",
+            "X_41",
+            "X_42",
+            "X_43",
+            "X_44",
+            "X_45",
+            "X_46"
+          ],
+          "steps": [
+            "imputer"
+          ]
+        }
+      },
+      "transformed_feature_order": [
+        "X_1",
+        "X_2",
+        "X_3",
+        "X_4",
+        "X_5",
+        "X_6",
+        "X_7",
+        "X_8",
+        "X_9",
+        "X_10",
+        "X_11",
+        "X_12",
+        "X_13",
+        "X_14",
+        "X_15",
+        "X_16",
+        "X_17",
+        "X_18",
+        "X_19",
+        "X_20",
+        "X_21",
+        "X_22",
+        "X_23",
+        "X_24",
+        "X_25",
+        "X_26",
+        "X_27",
+        "X_28",
+        "X_29",
+        "X_30",
+        "X_31",
+        "X_32",
+        "X_33",
+        "X_34",
+        "X_35",
+        "X_36",
+        "X_37",
+        "X_38",
+        "X_39",
+        "X_40",
+        "X_41",
+        "X_42",
+        "X_43",
+        "X_44",
+        "X_45",
+        "X_46"
+      ],
+      "estimator_class": "sklearn.dummy.DummyClassifier",
+      "classes_": [
+        0,
+        1
+      ],
+      "full_model_path": "outputs/models/Dummy.joblib",
+      "fold_model_paths": {
+        "1": "outputs/models/folds/Dummy_fold_1.joblib",
+        "2": "outputs/models/folds/Dummy_fold_2.joblib",
+        "3": "outputs/models/folds/Dummy_fold_3.joblib",
+        "4": "outputs/models/folds/Dummy_fold_4.joblib",
+        "5": "outputs/models/folds/Dummy_fold_5.joblib"
+      },
+      "full_refit_params": {},
+      "rank_by_rule": null,
+      "rank_all_non_baseline_descriptive": null
+    },
+    "LR": {
+      "role": "formal",
+      "pipeline_steps": [
+        "preprocess",
+        "model"
+      ],
+      "preprocess_class": "sklearn.compose._column_transformer.ColumnTransformer",
+      "preprocess_transformers": {
+        "binary": {
+          "columns": [
+            "X_1",
+            "X_2",
+            "X_3",
+            "X_4",
+            "X_5",
+            "X_6",
+            "X_7",
+            "X_8",
+            "X_9",
+            "X_10",
+            "X_11",
+            "X_12",
+            "X_13",
+            "X_14",
+            "X_15",
+            "X_16",
+            "X_17",
+            "X_18",
+            "X_19",
+            "X_20",
+            "X_21",
+            "X_22",
+            "X_23",
+            "X_24",
+            "X_25",
+            "X_26"
+          ],
+          "steps": [
+            "SimpleImputer(most_frequent)"
+          ]
+        },
+        "numeric": {
+          "columns": [
+            "X_27",
+            "X_28",
+            "X_29",
+            "X_30",
+            "X_31",
+            "X_32",
+            "X_33",
+            "X_34",
+            "X_35",
+            "X_36",
+            "X_37",
+            "X_38",
+            "X_39",
+            "X_40",
+            "X_41",
+            "X_42",
+            "X_43",
+            "X_44",
+            "X_45",
+            "X_46"
+          ],
+          "steps": [
+            "imputer",
+            "scaler"
+          ]
+        }
+      },
+      "transformed_feature_order": [
+        "X_1",
+        "X_2",
+        "X_3",
+        "X_4",
+        "X_5",
+        "X_6",
+        "X_7",
+        "X_8",
+        "X_9",
+        "X_10",
+        "X_11",
+        "X_12",
+        "X_13",
+        "X_14",
+        "X_15",
+        "X_16",
+        "X_17",
+        "X_18",
+        "X_19",
+        "X_20",
+        "X_21",
+        "X_22",
+        "X_23",
+        "X_24",
+        "X_25",
+        "X_26",
+        "X_27",
+        "X_28",
+        "X_29",
+        "X_30",
+        "X_31",
+        "X_32",
+        "X_33",
+        "X_34",
+        "X_35",
+        "X_36",
+        "X_37",
+        "X_38",
+        "X_39",
+        "X_40",
+        "X_41",
+        "X_42",
+        "X_43",
+        "X_44",
+        "X_45",
+        "X_46"
+      ],
+      "estimator_class": "sklearn.linear_model._logistic.LogisticRegression",
+      "classes_": [
+        0,
+        1
+      ],
+      "full_model_path": "outputs/models/LR.joblib",
+      "fold_model_paths": {
+        "1": "outputs/models/folds/LR_fold_1.joblib",
+        "2": "outputs/models/folds/LR_fold_2.joblib",
+        "3": "outputs/models/folds/LR_fold_3.joblib",
+        "4": "outputs/models/folds/LR_fold_4.joblib",
+        "5": "outputs/models/folds/LR_fold_5.joblib"
+      },
+      "full_refit_params": {
+        "model__C": 1,
+        "model__class_weight": null
+      },
+      "rank_by_rule": 6,
+      "rank_all_non_baseline_descriptive": 8
+    },
+    "ElasticNet_LR": {
+      "role": "formal",
+      "pipeline_steps": [
+        "preprocess",
+        "model"
+      ],
+      "preprocess_class": "sklearn.compose._column_transformer.ColumnTransformer",
+      "preprocess_transformers": {
+        "binary": {
+          "columns": [
+            "X_1",
+            "X_2",
+            "X_3",
+            "X_4",
+            "X_5",
+            "X_6",
+            "X_7",
+            "X_8",
+            "X_9",
+            "X_10",
+            "X_11",
+            "X_12",
+            "X_13",
+            "X_14",
+            "X_15",
+            "X_16",
+            "X_17",
+            "X_18",
+            "X_19",
+            "X_20",
+            "X_21",
+            "X_22",
+            "X_23",
+            "X_24",
+            "X_25",
+            "X_26"
+          ],
+          "steps": [
+            "SimpleImputer(most_frequent)"
+          ]
+        },
+        "numeric": {
+          "columns": [
+            "X_27",
+            "X_28",
+            "X_29",
+            "X_30",
+            "X_31",
+            "X_32",
+            "X_33",
+            "X_34",
+            "X_35",
+            "X_36",
+            "X_37",
+            "X_38",
+            "X_39",
+            "X_40",
+            "X_41",
+            "X_42",
+            "X_43",
+            "X_44",
+            "X_45",
+            "X_46"
+          ],
+          "steps": [
+            "imputer",
+            "scaler"
+          ]
+        }
+      },
+      "transformed_feature_order": [
+        "X_1",
+        "X_2",
+        "X_3",
+        "X_4",
+        "X_5",
+        "X_6",
+        "X_7",
+        "X_8",
+        "X_9",
+        "X_10",
+        "X_11",
+        "X_12",
+        "X_13",
+        "X_14",
+        "X_15",
+        "X_16",
+        "X_17",
+        "X_18",
+        "X_19",
+        "X_20",
+        "X_21",
+        "X_22",
+        "X_23",
+        "X_24",
+        "X_25",
+        "X_26",
+        "X_27",
+        "X_28",
+        "X_29",
+        "X_30",
+        "X_31",
+        "X_32",
+        "X_33",
+        "X_34",
+        "X_35",
+        "X_36",
+        "X_37",
+        "X_38",
+        "X_39",
+        "X_40",
+        "X_41",
+        "X_42",
+        "X_43",
+        "X_44",
+        "X_45",
+        "X_46"
+      ],
+      "estimator_class": "sklearn.linear_model._logistic.LogisticRegression",
+      "classes_": [
+        0,
+        1
+      ],
+      "full_model_path": "outputs/models/ElasticNet_LR.joblib",
+      "fold_model_paths": {
+        "1": "outputs/models/folds/ElasticNet_LR_fold_1.joblib",
+        "2": "outputs/models/folds/ElasticNet_LR_fold_2.joblib",
+        "3": "outputs/models/folds/ElasticNet_LR_fold_3.joblib",
+        "4": "outputs/models/folds/ElasticNet_LR_fold_4.joblib",
+        "5": "outputs/models/folds/ElasticNet_LR_fold_5.joblib"
+      },
+      "full_refit_params": {
+        "model__C": 0.1,
+        "model__class_weight": null,
+        "model__l1_ratio": 0.8
+      },
+      "rank_by_rule": 4,
+      "rank_all_non_baseline_descriptive": 5
+    },
+    "SVM": {
+      "role": "formal",
+      "pipeline_steps": [
+        "preprocess",
+        "model"
+      ],
+      "preprocess_class": "sklearn.compose._column_transformer.ColumnTransformer",
+      "preprocess_transformers": {
+        "binary": {
+          "columns": [
+            "X_1",
+            "X_2",
+            "X_3",
+            "X_4",
+            "X_5",
+            "X_6",
+            "X_7",
+            "X_8",
+            "X_9",
+            "X_10",
+            "X_11",
+            "X_12",
+            "X_13",
+            "X_14",
+            "X_15",
+            "X_16",
+            "X_17",
+            "X_18",
+            "X_19",
+            "X_20",
+            "X_21",
+            "X_22",
+            "X_23",
+            "X_24",
+            "X_25",
+            "X_26"
+          ],
+          "steps": [
+            "SimpleImputer(most_frequent)"
+          ]
+        },
+        "numeric": {
+          "columns": [
+            "X_27",
+            "X_28",
+            "X_29",
+            "X_30",
+            "X_31",
+            "X_32",
+            "X_33",
+            "X_34",
+            "X_35",
+            "X_36",
+            "X_37",
+            "X_38",
+            "X_39",
+            "X_40",
+            "X_41",
+            "X_42",
+            "X_43",
+            "X_44",
+            "X_45",
+            "X_46"
+          ],
+          "steps": [
+            "imputer",
+            "scaler"
+          ]
+        }
+      },
+      "transformed_feature_order": [
+        "X_1",
+        "X_2",
+        "X_3",
+        "X_4",
+        "X_5",
+        "X_6",
+        "X_7",
+        "X_8",
+        "X_9",
+        "X_10",
+        "X_11",
+        "X_12",
+        "X_13",
+        "X_14",
+        "X_15",
+        "X_16",
+        "X_17",
+        "X_18",
+        "X_19",
+        "X_20",
+        "X_21",
+        "X_22",
+        "X_23",
+        "X_24",
+        "X_25",
+        "X_26",
+        "X_27",
+        "X_28",
+        "X_29",
+        "X_30",
+        "X_31",
+        "X_32",
+        "X_33",
+        "X_34",
+        "X_35",
+        "X_36",
+        "X_37",
+        "X_38",
+        "X_39",
+        "X_40",
+        "X_41",
+        "X_42",
+        "X_43",
+        "X_44",
+        "X_45",
+        "X_46"
+      ],
+      "estimator_class": "sklearn.svm._classes.SVC",
+      "classes_": [
+        0,
+        1
+      ],
+      "full_model_path": "outputs/models/SVM.joblib",
+      "fold_model_paths": {
+        "1": "outputs/models/folds/SVM_fold_1.joblib",
+        "2": "outputs/models/folds/SVM_fold_2.joblib",
+        "3": "outputs/models/folds/SVM_fold_3.joblib",
+        "4": "outputs/models/folds/SVM_fold_4.joblib",
+        "5": "outputs/models/folds/SVM_fold_5.joblib"
+      },
+      "full_refit_params": {
+        "model__C": 10,
+        "model__class_weight": "balanced",
+        "model__gamma": 0.01
+      },
+      "rank_by_rule": 5,
+      "rank_all_non_baseline_descriptive": 7
+    },
+    "RF": {
+      "role": "formal",
+      "pipeline_steps": [
+        "preprocess",
+        "model"
+      ],
+      "preprocess_class": "sklearn.compose._column_transformer.ColumnTransformer",
+      "preprocess_transformers": {
+        "binary": {
+          "columns": [
+            "X_1",
+            "X_2",
+            "X_3",
+            "X_4",
+            "X_5",
+            "X_6",
+            "X_7",
+            "X_8",
+            "X_9",
+            "X_10",
+            "X_11",
+            "X_12",
+            "X_13",
+            "X_14",
+            "X_15",
+            "X_16",
+            "X_17",
+            "X_18",
+            "X_19",
+            "X_20",
+            "X_21",
+            "X_22",
+            "X_23",
+            "X_24",
+            "X_25",
+            "X_26"
+          ],
+          "steps": [
+            "SimpleImputer(most_frequent)"
+          ]
+        },
+        "numeric": {
+          "columns": [
+            "X_27",
+            "X_28",
+            "X_29",
+            "X_30",
+            "X_31",
+            "X_32",
+            "X_33",
+            "X_34",
+            "X_35",
+            "X_36",
+            "X_37",
+            "X_38",
+            "X_39",
+            "X_40",
+            "X_41",
+            "X_42",
+            "X_43",
+            "X_44",
+            "X_45",
+            "X_46"
+          ],
+          "steps": [
+            "imputer"
+          ]
+        }
+      },
+      "transformed_feature_order": [
+        "X_1",
+        "X_2",
+        "X_3",
+        "X_4",
+        "X_5",
+        "X_6",
+        "X_7",
+        "X_8",
+        "X_9",
+        "X_10",
+        "X_11",
+        "X_12",
+        "X_13",
+        "X_14",
+        "X_15",
+        "X_16",
+        "X_17",
+        "X_18",
+        "X_19",
+        "X_20",
+        "X_21",
+        "X_22",
+        "X_23",
+        "X_24",
+        "X_25",
+        "X_26",
+        "X_27",
+        "X_28",
+        "X_29",
+        "X_30",
+        "X_31",
+        "X_32",
+        "X_33",
+        "X_34",
+        "X_35",
+        "X_36",
+        "X_37",
+        "X_38",
+        "X_39",
+        "X_40",
+        "X_41",
+        "X_42",
+        "X_43",
+        "X_44",
+        "X_45",
+        "X_46"
+      ],
+      "estimator_class": "sklearn.ensemble._forest.RandomForestClassifier",
+      "classes_": [
+        0,
+        1
+      ],
+      "full_model_path": "outputs/models/RF.joblib",
+      "fold_model_paths": {
+        "1": "outputs/models/folds/RF_fold_1.joblib",
+        "2": "outputs/models/folds/RF_fold_2.joblib",
+        "3": "outputs/models/folds/RF_fold_3.joblib",
+        "4": "outputs/models/folds/RF_fold_4.joblib",
+        "5": "outputs/models/folds/RF_fold_5.joblib"
+      },
+      "full_refit_params": {
+        "model__n_estimators": 400,
+        "model__min_samples_leaf": 10,
+        "model__max_features": 0.5,
+        "model__max_depth": 3,
+        "model__class_weight": "balanced"
+      },
+      "rank_by_rule": 3,
+      "rank_all_non_baseline_descriptive": 3
+    },
+    "GBDT": {
+      "role": "formal",
+      "pipeline_steps": [
+        "preprocess",
+        "model"
+      ],
+      "preprocess_class": "sklearn.compose._column_transformer.ColumnTransformer",
+      "preprocess_transformers": {
+        "binary": {
+          "columns": [
+            "X_1",
+            "X_2",
+            "X_3",
+            "X_4",
+            "X_5",
+            "X_6",
+            "X_7",
+            "X_8",
+            "X_9",
+            "X_10",
+            "X_11",
+            "X_12",
+            "X_13",
+            "X_14",
+            "X_15",
+            "X_16",
+            "X_17",
+            "X_18",
+            "X_19",
+            "X_20",
+            "X_21",
+            "X_22",
+            "X_23",
+            "X_24",
+            "X_25",
+            "X_26"
+          ],
+          "steps": [
+            "SimpleImputer(most_frequent)"
+          ]
+        },
+        "numeric": {
+          "columns": [
+            "X_27",
+            "X_28",
+            "X_29",
+            "X_30",
+            "X_31",
+            "X_32",
+            "X_33",
+            "X_34",
+            "X_35",
+            "X_36",
+            "X_37",
+            "X_38",
+            "X_39",
+            "X_40",
+            "X_41",
+            "X_42",
+            "X_43",
+            "X_44",
+            "X_45",
+            "X_46"
+          ],
+          "steps": [
+            "imputer"
+          ]
+        }
+      },
+      "transformed_feature_order": [
+        "X_1",
+        "X_2",
+        "X_3",
+        "X_4",
+        "X_5",
+        "X_6",
+        "X_7",
+        "X_8",
+        "X_9",
+        "X_10",
+        "X_11",
+        "X_12",
+        "X_13",
+        "X_14",
+        "X_15",
+        "X_16",
+        "X_17",
+        "X_18",
+        "X_19",
+        "X_20",
+        "X_21",
+        "X_22",
+        "X_23",
+        "X_24",
+        "X_25",
+        "X_26",
+        "X_27",
+        "X_28",
+        "X_29",
+        "X_30",
+        "X_31",
+        "X_32",
+        "X_33",
+        "X_34",
+        "X_35",
+        "X_36",
+        "X_37",
+        "X_38",
+        "X_39",
+        "X_40",
+        "X_41",
+        "X_42",
+        "X_43",
+        "X_44",
+        "X_45",
+        "X_46"
+      ],
+      "estimator_class": "sklearn.ensemble._gb.GradientBoostingClassifier",
+      "classes_": [
+        0,
+        1
+      ],
+      "full_model_path": "outputs/models/GBDT.joblib",
+      "fold_model_paths": {
+        "1": "outputs/models/folds/GBDT_fold_1.joblib",
+        "2": "outputs/models/folds/GBDT_fold_2.joblib",
+        "3": "outputs/models/folds/GBDT_fold_3.joblib",
+        "4": "outputs/models/folds/GBDT_fold_4.joblib",
+        "5": "outputs/models/folds/GBDT_fold_5.joblib"
+      },
+      "full_refit_params": {
+        "model__n_estimators": 100,
+        "model__min_samples_leaf": 5,
+        "model__max_depth": 1,
+        "model__learning_rate": 0.1
+      },
+      "rank_by_rule": 1,
+      "rank_all_non_baseline_descriptive": 1
+    },
+    "XGBoost": {
+      "role": "formal",
+      "pipeline_steps": [
+        "preprocess",
+        "model"
+      ],
+      "preprocess_class": "sklearn.compose._column_transformer.ColumnTransformer",
+      "preprocess_transformers": {
+        "binary": {
+          "columns": [
+            "X_1",
+            "X_2",
+            "X_3",
+            "X_4",
+            "X_5",
+            "X_6",
+            "X_7",
+            "X_8",
+            "X_9",
+            "X_10",
+            "X_11",
+            "X_12",
+            "X_13",
+            "X_14",
+            "X_15",
+            "X_16",
+            "X_17",
+            "X_18",
+            "X_19",
+            "X_20",
+            "X_21",
+            "X_22",
+            "X_23",
+            "X_24",
+            "X_25",
+            "X_26"
+          ],
+          "steps": [
+            "SimpleImputer(most_frequent)"
+          ]
+        },
+        "numeric": {
+          "columns": [
+            "X_27",
+            "X_28",
+            "X_29",
+            "X_30",
+            "X_31",
+            "X_32",
+            "X_33",
+            "X_34",
+            "X_35",
+            "X_36",
+            "X_37",
+            "X_38",
+            "X_39",
+            "X_40",
+            "X_41",
+            "X_42",
+            "X_43",
+            "X_44",
+            "X_45",
+            "X_46"
+          ],
+          "steps": [
+            "imputer"
+          ]
+        }
+      },
+      "transformed_feature_order": [
+        "X_1",
+        "X_2",
+        "X_3",
+        "X_4",
+        "X_5",
+        "X_6",
+        "X_7",
+        "X_8",
+        "X_9",
+        "X_10",
+        "X_11",
+        "X_12",
+        "X_13",
+        "X_14",
+        "X_15",
+        "X_16",
+        "X_17",
+        "X_18",
+        "X_19",
+        "X_20",
+        "X_21",
+        "X_22",
+        "X_23",
+        "X_24",
+        "X_25",
+        "X_26",
+        "X_27",
+        "X_28",
+        "X_29",
+        "X_30",
+        "X_31",
+        "X_32",
+        "X_33",
+        "X_34",
+        "X_35",
+        "X_36",
+        "X_37",
+        "X_38",
+        "X_39",
+        "X_40",
+        "X_41",
+        "X_42",
+        "X_43",
+        "X_44",
+        "X_45",
+        "X_46"
+      ],
+      "estimator_class": "xgboost.sklearn.XGBClassifier",
+      "classes_": [
+        0,
+        1
+      ],
+      "full_model_path": "outputs/models/XGBoost.joblib",
+      "fold_model_paths": {
+        "1": "outputs/models/folds/XGBoost_fold_1.joblib",
+        "2": "outputs/models/folds/XGBoost_fold_2.joblib",
+        "3": "outputs/models/folds/XGBoost_fold_3.joblib",
+        "4": "outputs/models/folds/XGBoost_fold_4.joblib",
+        "5": "outputs/models/folds/XGBoost_fold_5.joblib"
+      },
+      "full_refit_params": {
+        "model__subsample": 1.0,
+        "model__reg_lambda": 1,
+        "model__n_estimators": 200,
+        "model__min_child_weight": 1,
+        "model__max_depth": 2,
+        "model__learning_rate": 0.03,
+        "model__colsample_bytree": 0.8
+      },
+      "rank_by_rule": 2,
+      "rank_all_non_baseline_descriptive": 2
+    },
+    "LDA": {
+      "role": "supplementary",
+      "pipeline_steps": [
+        "preprocess",
+        "model"
+      ],
+      "preprocess_class": "sklearn.compose._column_transformer.ColumnTransformer",
+      "preprocess_transformers": {
+        "binary": {
+          "columns": [
+            "X_1",
+            "X_2",
+            "X_3",
+            "X_4",
+            "X_5",
+            "X_6",
+            "X_7",
+            "X_8",
+            "X_9",
+            "X_10",
+            "X_11",
+            "X_12",
+            "X_13",
+            "X_14",
+            "X_15",
+            "X_16",
+            "X_17",
+            "X_18",
+            "X_19",
+            "X_20",
+            "X_21",
+            "X_22",
+            "X_23",
+            "X_24",
+            "X_25",
+            "X_26"
+          ],
+          "steps": [
+            "SimpleImputer(most_frequent)"
+          ]
+        },
+        "numeric": {
+          "columns": [
+            "X_27",
+            "X_28",
+            "X_29",
+            "X_30",
+            "X_31",
+            "X_32",
+            "X_33",
+            "X_34",
+            "X_35",
+            "X_36",
+            "X_37",
+            "X_38",
+            "X_39",
+            "X_40",
+            "X_41",
+            "X_42",
+            "X_43",
+            "X_44",
+            "X_45",
+            "X_46"
+          ],
+          "steps": [
+            "imputer",
+            "scaler"
+          ]
+        }
+      },
+      "transformed_feature_order": [
+        "X_1",
+        "X_2",
+        "X_3",
+        "X_4",
+        "X_5",
+        "X_6",
+        "X_7",
+        "X_8",
+        "X_9",
+        "X_10",
+        "X_11",
+        "X_12",
+        "X_13",
+        "X_14",
+        "X_15",
+        "X_16",
+        "X_17",
+        "X_18",
+        "X_19",
+        "X_20",
+        "X_21",
+        "X_22",
+        "X_23",
+        "X_24",
+        "X_25",
+        "X_26",
+        "X_27",
+        "X_28",
+        "X_29",
+        "X_30",
+        "X_31",
+        "X_32",
+        "X_33",
+        "X_34",
+        "X_35",
+        "X_36",
+        "X_37",
+        "X_38",
+        "X_39",
+        "X_40",
+        "X_41",
+        "X_42",
+        "X_43",
+        "X_44",
+        "X_45",
+        "X_46"
+      ],
+      "estimator_class": "sklearn.discriminant_analysis.LinearDiscriminantAnalysis",
+      "classes_": [
+        0,
+        1
+      ],
+      "full_model_path": "outputs/models/LDA.joblib",
+      "fold_model_paths": {
+        "1": "outputs/models/folds/LDA_fold_1.joblib",
+        "2": "outputs/models/folds/LDA_fold_2.joblib",
+        "3": "outputs/models/folds/LDA_fold_3.joblib",
+        "4": "outputs/models/folds/LDA_fold_4.joblib",
+        "5": "outputs/models/folds/LDA_fold_5.joblib"
+      },
+      "full_refit_params": {
+        "model__shrinkage": "auto"
+      },
+      "rank_by_rule": null,
+      "rank_all_non_baseline_descriptive": 4
+    },
+    "KNN": {
+      "role": "supplementary",
+      "pipeline_steps": [
+        "preprocess",
+        "model"
+      ],
+      "preprocess_class": "sklearn.compose._column_transformer.ColumnTransformer",
+      "preprocess_transformers": {
+        "binary": {
+          "columns": [
+            "X_1",
+            "X_2",
+            "X_3",
+            "X_4",
+            "X_5",
+            "X_6",
+            "X_7",
+            "X_8",
+            "X_9",
+            "X_10",
+            "X_11",
+            "X_12",
+            "X_13",
+            "X_14",
+            "X_15",
+            "X_16",
+            "X_17",
+            "X_18",
+            "X_19",
+            "X_20",
+            "X_21",
+            "X_22",
+            "X_23",
+            "X_24",
+            "X_25",
+            "X_26"
+          ],
+          "steps": [
+            "SimpleImputer(most_frequent)"
+          ]
+        },
+        "numeric": {
+          "columns": [
+            "X_27",
+            "X_28",
+            "X_29",
+            "X_30",
+            "X_31",
+            "X_32",
+            "X_33",
+            "X_34",
+            "X_35",
+            "X_36",
+            "X_37",
+            "X_38",
+            "X_39",
+            "X_40",
+            "X_41",
+            "X_42",
+            "X_43",
+            "X_44",
+            "X_45",
+            "X_46"
+          ],
+          "steps": [
+            "imputer",
+            "scaler"
+          ]
+        }
+      },
+      "transformed_feature_order": [
+        "X_1",
+        "X_2",
+        "X_3",
+        "X_4",
+        "X_5",
+        "X_6",
+        "X_7",
+        "X_8",
+        "X_9",
+        "X_10",
+        "X_11",
+        "X_12",
+        "X_13",
+        "X_14",
+        "X_15",
+        "X_16",
+        "X_17",
+        "X_18",
+        "X_19",
+        "X_20",
+        "X_21",
+        "X_22",
+        "X_23",
+        "X_24",
+        "X_25",
+        "X_26",
+        "X_27",
+        "X_28",
+        "X_29",
+        "X_30",
+        "X_31",
+        "X_32",
+        "X_33",
+        "X_34",
+        "X_35",
+        "X_36",
+        "X_37",
+        "X_38",
+        "X_39",
+        "X_40",
+        "X_41",
+        "X_42",
+        "X_43",
+        "X_44",
+        "X_45",
+        "X_46"
+      ],
+      "estimator_class": "sklearn.neighbors._classification.KNeighborsClassifier",
+      "classes_": [
+        0,
+        1
+      ],
+      "full_model_path": "outputs/models/KNN.joblib",
+      "fold_model_paths": {
+        "1": "outputs/models/folds/KNN_fold_1.joblib",
+        "2": "outputs/models/folds/KNN_fold_2.joblib",
+        "3": "outputs/models/folds/KNN_fold_3.joblib",
+        "4": "outputs/models/folds/KNN_fold_4.joblib",
+        "5": "outputs/models/folds/KNN_fold_5.joblib"
+      },
+      "full_refit_params": {
+        "model__n_neighbors": 21,
+        "model__p": 1,
+        "model__weights": "distance"
+      },
+      "rank_by_rule": null,
+      "rank_all_non_baseline_descriptive": 9
+    },
+    "ExtraTrees": {
+      "role": "supplementary",
+      "pipeline_steps": [
+        "preprocess",
+        "model"
+      ],
+      "preprocess_class": "sklearn.compose._column_transformer.ColumnTransformer",
+      "preprocess_transformers": {
+        "binary": {
+          "columns": [
+            "X_1",
+            "X_2",
+            "X_3",
+            "X_4",
+            "X_5",
+            "X_6",
+            "X_7",
+            "X_8",
+            "X_9",
+            "X_10",
+            "X_11",
+            "X_12",
+            "X_13",
+            "X_14",
+            "X_15",
+            "X_16",
+            "X_17",
+            "X_18",
+            "X_19",
+            "X_20",
+            "X_21",
+            "X_22",
+            "X_23",
+            "X_24",
+            "X_25",
+            "X_26"
+          ],
+          "steps": [
+            "SimpleImputer(most_frequent)"
+          ]
+        },
+        "numeric": {
+          "columns": [
+            "X_27",
+            "X_28",
+            "X_29",
+            "X_30",
+            "X_31",
+            "X_32",
+            "X_33",
+            "X_34",
+            "X_35",
+            "X_36",
+            "X_37",
+            "X_38",
+            "X_39",
+            "X_40",
+            "X_41",
+            "X_42",
+            "X_43",
+            "X_44",
+            "X_45",
+            "X_46"
+          ],
+          "steps": [
+            "imputer"
+          ]
+        }
+      },
+      "transformed_feature_order": [
+        "X_1",
+        "X_2",
+        "X_3",
+        "X_4",
+        "X_5",
+        "X_6",
+        "X_7",
+        "X_8",
+        "X_9",
+        "X_10",
+        "X_11",
+        "X_12",
+        "X_13",
+        "X_14",
+        "X_15",
+        "X_16",
+        "X_17",
+        "X_18",
+        "X_19",
+        "X_20",
+        "X_21",
+        "X_22",
+        "X_23",
+        "X_24",
+        "X_25",
+        "X_26",
+        "X_27",
+        "X_28",
+        "X_29",
+        "X_30",
+        "X_31",
+        "X_32",
+        "X_33",
+        "X_34",
+        "X_35",
+        "X_36",
+        "X_37",
+        "X_38",
+        "X_39",
+        "X_40",
+        "X_41",
+        "X_42",
+        "X_43",
+        "X_44",
+        "X_45",
+        "X_46"
+      ],
+      "estimator_class": "sklearn.ensemble._forest.ExtraTreesClassifier",
+      "classes_": [
+        0,
+        1
+      ],
+      "full_model_path": "outputs/models/ExtraTrees.joblib",
+      "fold_model_paths": {
+        "1": "outputs/models/folds/ExtraTrees_fold_1.joblib",
+        "2": "outputs/models/folds/ExtraTrees_fold_2.joblib",
+        "3": "outputs/models/folds/ExtraTrees_fold_3.joblib",
+        "4": "outputs/models/folds/ExtraTrees_fold_4.joblib",
+        "5": "outputs/models/folds/ExtraTrees_fold_5.joblib"
+      },
+      "full_refit_params": {
+        "model__n_estimators": 200,
+        "model__min_samples_leaf": 2,
+        "model__max_features": "sqrt",
+        "model__max_depth": 5,
+        "model__class_weight": null
+      },
+      "rank_by_rule": null,
+      "rank_all_non_baseline_descriptive": 6
+    }
+  },
+  "reload_checks": {
+    "Dummy|full": {
+      "path": "outputs/models/Dummy.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "LR|full": {
+      "path": "outputs/models/LR.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "ElasticNet_LR|full": {
+      "path": "outputs/models/ElasticNet_LR.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "SVM|full": {
+      "path": "outputs/models/SVM.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "RF|full": {
+      "path": "outputs/models/RF.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "GBDT|full": {
+      "path": "outputs/models/GBDT.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "XGBoost|full": {
+      "path": "outputs/models/XGBoost.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "LDA|full": {
+      "path": "outputs/models/LDA.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "KNN|full": {
+      "path": "outputs/models/KNN.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "ExtraTrees|full": {
+      "path": "outputs/models/ExtraTrees.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "Dummy|1": {
+      "path": "outputs/models/folds/Dummy_fold_1.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "Dummy|2": {
+      "path": "outputs/models/folds/Dummy_fold_2.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "Dummy|3": {
+      "path": "outputs/models/folds/Dummy_fold_3.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "Dummy|4": {
+      "path": "outputs/models/folds/Dummy_fold_4.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "Dummy|5": {
+      "path": "outputs/models/folds/Dummy_fold_5.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "LR|1": {
+      "path": "outputs/models/folds/LR_fold_1.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "LR|2": {
+      "path": "outputs/models/folds/LR_fold_2.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "LR|3": {
+      "path": "outputs/models/folds/LR_fold_3.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "LR|4": {
+      "path": "outputs/models/folds/LR_fold_4.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "LR|5": {
+      "path": "outputs/models/folds/LR_fold_5.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "ElasticNet_LR|1": {
+      "path": "outputs/models/folds/ElasticNet_LR_fold_1.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "ElasticNet_LR|2": {
+      "path": "outputs/models/folds/ElasticNet_LR_fold_2.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "ElasticNet_LR|3": {
+      "path": "outputs/models/folds/ElasticNet_LR_fold_3.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "ElasticNet_LR|4": {
+      "path": "outputs/models/folds/ElasticNet_LR_fold_4.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "ElasticNet_LR|5": {
+      "path": "outputs/models/folds/ElasticNet_LR_fold_5.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "SVM|1": {
+      "path": "outputs/models/folds/SVM_fold_1.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "SVM|2": {
+      "path": "outputs/models/folds/SVM_fold_2.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "SVM|3": {
+      "path": "outputs/models/folds/SVM_fold_3.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "SVM|4": {
+      "path": "outputs/models/folds/SVM_fold_4.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "SVM|5": {
+      "path": "outputs/models/folds/SVM_fold_5.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "RF|1": {
+      "path": "outputs/models/folds/RF_fold_1.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "RF|2": {
+      "path": "outputs/models/folds/RF_fold_2.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "RF|3": {
+      "path": "outputs/models/folds/RF_fold_3.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "RF|4": {
+      "path": "outputs/models/folds/RF_fold_4.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "RF|5": {
+      "path": "outputs/models/folds/RF_fold_5.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "GBDT|1": {
+      "path": "outputs/models/folds/GBDT_fold_1.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "GBDT|2": {
+      "path": "outputs/models/folds/GBDT_fold_2.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "GBDT|3": {
+      "path": "outputs/models/folds/GBDT_fold_3.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "GBDT|4": {
+      "path": "outputs/models/folds/GBDT_fold_4.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "GBDT|5": {
+      "path": "outputs/models/folds/GBDT_fold_5.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "XGBoost|1": {
+      "path": "outputs/models/folds/XGBoost_fold_1.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "XGBoost|2": {
+      "path": "outputs/models/folds/XGBoost_fold_2.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "XGBoost|3": {
+      "path": "outputs/models/folds/XGBoost_fold_3.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "XGBoost|4": {
+      "path": "outputs/models/folds/XGBoost_fold_4.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "XGBoost|5": {
+      "path": "outputs/models/folds/XGBoost_fold_5.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "LDA|1": {
+      "path": "outputs/models/folds/LDA_fold_1.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "LDA|2": {
+      "path": "outputs/models/folds/LDA_fold_2.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "LDA|3": {
+      "path": "outputs/models/folds/LDA_fold_3.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "LDA|4": {
+      "path": "outputs/models/folds/LDA_fold_4.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "LDA|5": {
+      "path": "outputs/models/folds/LDA_fold_5.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "KNN|1": {
+      "path": "outputs/models/folds/KNN_fold_1.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "KNN|2": {
+      "path": "outputs/models/folds/KNN_fold_2.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "KNN|3": {
+      "path": "outputs/models/folds/KNN_fold_3.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "KNN|4": {
+      "path": "outputs/models/folds/KNN_fold_4.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "KNN|5": {
+      "path": "outputs/models/folds/KNN_fold_5.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "ExtraTrees|1": {
+      "path": "outputs/models/folds/ExtraTrees_fold_1.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "ExtraTrees|2": {
+      "path": "outputs/models/folds/ExtraTrees_fold_2.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "ExtraTrees|3": {
+      "path": "outputs/models/folds/ExtraTrees_fold_3.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "ExtraTrees|4": {
+      "path": "outputs/models/folds/ExtraTrees_fold_4.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "ExtraTrees|5": {
+      "path": "outputs/models/folds/ExtraTrees_fold_5.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    },
+    "best_model|full": {
+      "path": "outputs/models/best_model.joblib",
+      "identical_predict_proba_first_10_rows": true,
+      "max_abs_diff": 0.0
+    }
+  },
+  "reload_checks_all_identical": true,
+  "security_note": "joblib files execute code on load: only load files from this trusted project.",
+  "data_sha256": "951ef6242f20eb1f71d76e33237bd2cd5037d6fe6a5cf9cb2e667385341da23f",
+  "package_versions": {
+    "python": "3.11.18",
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "openpyxl": "3.1.5",
+    "scikit-learn": "1.5.2",
+    "scipy": "1.14.1",
+    "matplotlib": "3.9.2",
+    "seaborn": "0.13.2",
+    "joblib": "1.4.2",
+    "threadpoolctl": "3.8.0",
+    "xgboost": "2.1.3",
+    "pytest": "8.3.4"
+  },
+  "mode": "full"
+}
